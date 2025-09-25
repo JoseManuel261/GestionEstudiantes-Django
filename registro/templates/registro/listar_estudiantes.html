@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Estudiantes</title>
+    <link rel="stylesheet" href="{% static 'css/listar_estudiantes.css' %}">
+</head>
+<body>
+    <h1>Lista de Estudiantes Registrados</h1>
+    {% if estudiantes %}
+        <ul>
+            {% for estudiante in estudiantes %}
+                <li>
+                    {{ estudiante.nombre }}: Nota 1: {{ estudiante.nota1|default:"-" }}, Nota 2: {{ estudiante.nota2|default:"-" }}, Nota 3: {{ estudiante.nota3|default:"-" }}
+                    <a href="{% url 'eliminar_estudiante' estudiante.id %}" style="margin-left: 10px; color: red; text-decoration: none; padding: 5px 10px; border: 1px solid #dc3545; border-radius: 4px; font-size: 0.8em;">Eliminar</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay estudiantes registrados.</p>
+    {% endif %}
+    <p><a href="/">Registrar nuevo estudiante</a></p>
+</body>
+</html>
